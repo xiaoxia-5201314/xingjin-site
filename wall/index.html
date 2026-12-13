@@ -1,0 +1,21 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><title>校园墙 · 星槿中学校园墙</title><link rel="stylesheet" href="wall.css"></head><body><script src="api.js"></script><script src="ui.js"></script>
+<div class="wrap">
+<div id="nav"></div><div class="page"><div class="cols"><div class="col" id="colLeft"></div><div><div class="searchbar" id="searchbar"></div><div class="ftabs" id="ftabs"></div><div id="page"></div></div><div class="col" id="colRight"></div></div></div><div id="tab"></div>
+<script>
+(function(){
+if(!Api.guideSeen() && new URLSearchParams(location.search).get('skipguide')!=='1'){location.replace('guide.html');return}
+document.getElementById('nav').innerHTML=UI.navbar('星槿校园墙');
+document.getElementById('tab').innerHTML=UI.tabbar('plaza');
+document.getElementById('colLeft').innerHTML='<h3>广场导航</h3><div class="blk"><a class="on" href="index.html">广场首页</a><a href="discover.html">发现</a><a href="publish.html">发布</a><a href="mine.html">我的</a><a href="guide.html?replay=1">新手导览</a></div><div class="blk"><h3 style="background:none;color:#0e2b52;padding:0 0 6px;margin:0;font-size:13px">分类</h3><a href="index.html?category=日常">日常</a><a href="index.html?category=提问">提问</a><a href="index.html?category=失物">失物</a><a href="index.html?category=社团">社团</a></div>';
+document.getElementById('colRight').innerHTML='<h3>热门话题</h3><div class="blk"><div class="hot"><i>1</i><span>017 号卷宗的借出记录</span></div><div class="hot"><i>2</i><span>02:14 还在观测站的人</span></div><div class="hot"><i>3</i><span>工单 404 的审批进度</span></div><div class="hot"><i>4</i><span>食堂本周菜谱</span></div></div><div class="blk"><h3 style="background:none;color:#0e2b52;padding:0 0 6px;margin:0;font-size:13px">广场公约</h3><p class="hint">发帖请友善表达，勿写真实姓名、班级、学号等个人信息。匿名只是一个开关。</p></div>';
+var kw='',sort='hot';
+function renderBar(){document.getElementById('searchbar').innerHTML='<input id="kw" type="search" placeholder="搜索帖子、暗号或标签" value="'+UI.esc(kw)+'"><button data-action="search">搜索</button>';document.getElementById('ftabs').innerHTML='<button class="ftab '+(sort==='hot'?'on':'')+'" data-action="sort" data-v="hot">热门</button><button class="ftab '+(sort==='new'?'on':'')+'" data-action="sort" data-v="new">最新</button>';renderFeed()}
+async function renderFeed(){var list=await Api.getFeed({sort:sort,keyword:kw});document.getElementById('page').innerHTML=list.length?list.map(UI.card).join(''):'<div class="tip" style="padding:30px;text-align:center">没有找到相关帖子</div>'}
+document.addEventListener('click',function(e){var el=e.target.closest('[data-action]');if(!el)return;var a=el.dataset.action;
+ if(a==='search'){kw=document.getElementById('kw').value.trim();renderFeed()}
+ else if(a==='sort'){sort=el.dataset.v;renderBar()}
+ else if(a==='expand'){var c=el.closest('.post-card').querySelector('.pc-content');var on=c.classList.toggle('expanded');el.textContent=on?'收起':'展开'}
+ else if(a==='open'){location.href='detail.html?id='+encodeURIComponent(el.dataset.id)}});
+renderBar();
+})();
+</script></div></body></html>

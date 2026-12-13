@@ -1,0 +1,16 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><title>新手导览 · 星槿中学校园墙</title><link rel="stylesheet" href="wall.css"></head><body><script src="api.js"></script><script src="ui.js"></script>
+<div class="wrap">
+<div class="guide"><div class="guide-track" id="track">
+<section class="guide-slide"><button class="guide-skip" data-action="finish">跳过</button><div class="guide-photo"><div class="ph" data-fallback="校门"><img src="../assets/img/campus-gate-day.jpg" alt="校门" onerror="this.remove()"></div></div><div class="guide-text"><h1>星槿校园墙</h1><p class="lead">发帖、提问、失物招领。全校同学都在这，匿名也能说。</p></div><div class="guide-foot"><div class="guide-dots"><i class="on"></i><i></i><i></i></div><button class="btn" data-action="next">下一屏</button></div></section>
+<section class="guide-slide"><button class="guide-skip" data-action="finish">跳过</button><div class="guide-text" style="padding-top:70px"><h2>三件事</h2><div class="guide-row"><b>提问</b><p>不会的、纠结的发出来，经历过的同学会答。</p></div><div class="guide-row"><b>求助</b><p>丢东西、捡东西，发一帖，失物招领有人盯。</p></div><div class="guide-row"><b>收藏</b><p>有用的帖点收藏，以后随时翻。</p></div></div><div class="guide-foot"><div class="guide-dots"><i></i><i class="on"></i><i></i></div><button class="btn" data-action="next">下一屏</button></div></section>
+<section class="guide-slide"><button class="guide-skip" data-action="finish">跳过</button><div class="guide-text" style="padding-top:70px"><h2>匿名是怎么回事</h2><p class="lead">发帖时可以开匿名，边界说清楚：</p><div class="guide-row"><p>对其他同学：只剩「匿名的星槿同学」，没有姓名、年级、班级。</p></div><div class="guide-row"><p>骂人、造谣、发广告，匿名照样处理。</p></div><div class="guide-row"><p>正文也别写班级、宿舍号，不然一下就猜出是你。</p></div></div><div class="guide-foot"><div class="guide-dots"><i></i><i></i><i class="on"></i></div><button class="btn" data-action="finish">开始逛</button></div></section>
+</div></div>
+<script>
+(function(){var t=document.getElementById('track'),i=0;
+function sync(){i=Math.round(t.scrollLeft/(t.clientWidth||1))}
+t.addEventListener('scroll',sync,{passive:true});
+document.addEventListener('click',function(e){var el=e.target.closest('[data-action]');if(!el)return;
+ if(el.dataset.action==='finish'){Api.markGuideSeen();location.replace('index.html')}
+ else if(el.dataset.action==='next'){t.scrollTo({left:t.clientWidth*Math.min(i+1,2),behavior:'auto'})}});
+})();
+</script></div></body></html>

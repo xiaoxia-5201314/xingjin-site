@@ -1,0 +1,19 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><title>帖子详情 · 星槿中学校园墙</title><link rel="stylesheet" href="wall.css"></head><body><script src="api.js"></script><script src="ui.js"></script>
+<div class="wrap">
+<div id="nav"></div><div class="page" id="page"></div><div id="bar"></div>
+<script>
+(function(){
+document.getElementById('nav').innerHTML=UI.navbar('帖子详情',true);
+var id=new URLSearchParams(location.search).get('id')||'';
+async function render(){var d=await Api.getPostDetail(id);if(!d){document.getElementById('page').innerHTML='<div class="tip" style="padding:30px;text-align:center">帖子不存在</div>';return}
+var a=Api.authorView(d);document.getElementById('page').innerHTML='<div class="detail-card"><div class="pc-head"><span class="avatar '+(a.anon?'anon':'')+'" style="background:'+a.color+'">'+(a.anon?'匿':UI.esc(a.name.slice(0,1)))+'</span><span class="pc-name">'+UI.esc(a.name)+'</span>'+(a.anon?'<span class="anon-mark">匿名</span>':'')+'<span class="pc-time">'+UI.esc(d.time)+'</span></div>'+(d.title?'<h2>'+UI.esc(d.title)+'</h2>':'')+'<p class="pc-content">'+UI.esc(Api.maskSensitive(d.content).text).replace(/\n/g,'<br>')+'</p>'+(d.img?UI.photo(d.img):'')+'<div class="pc-stats"><span data-action="like" style="color:'+(d.liked?'#07C160':'#888')+'">赞 '+d.likes+'</span><span class="sep">·</span><span data-action="fav" style="color:'+(d.favorited?'#07C160':'#888')+'">收藏 '+d.favs+'</span></div></div><div class="detail-card"><h2 style="font-size:15px">评论 '+(d.comments_list||[]).length+'</h2>'+((d.comments_list||[]).map(function(c){return '<div class="comment"><span class="who">'+UI.esc(c.who)+'</span> · '+UI.esc(c.time)+'<div>'+UI.esc(c.text)+'</div></div>'}).join('')||'<div class="tip">还没有评论</div>')+'</div>';
+document.getElementById('bar').innerHTML='<div class="input-bar"><input id="ci" placeholder="说点什么…"><button data-action="send">发送</button></div>';
+}
+document.addEventListener('click',function(e){var el=e.target.closest('[data-action]');if(!el)return;var a=el.dataset.action;
+ if(a==='back')history.back();
+ else if(a==='like'){Api.toggleLike(id).then(function(){render();Api.haptic(8)})}
+ else if(a==='fav'){Api.toggleFavorite(id).then(function(){render();Api.haptic(8)})}
+ else if(a==='send'){var v=document.getElementById('ci').value.trim();if(!v)return;var bad=Api.aiModerate(v);if(bad.length){Api.toast('未通过：'+bad[0].tip);return}Api.addComment(id,v).then(function(){render();Api.toast('已评论');Api.haptic(10)})}});
+render();
+})();
+</script></div></body></html>

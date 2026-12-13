@@ -1,0 +1,13 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>公告详情 · 星槿中学</title><link rel="stylesheet" href="../css/site.css"></head><body>
+<div id="siteHeader"></div><div id="siteCrumb"></div><main>
+<div class="wrap sec"><div class="layout">
+<aside class="sidenav"><h3>新闻公告</h3><a href="index.html">全部公告</a><a href="index.html?c=校务">校务通知</a><a href="index.html?c=社团">社团动态</a></aside>
+<div class="content-box" id="detail"><h1>公告详情</h1><div class="subline">加载中…</div></div>
+</div></div></main><div id="siteFooter"></div>
+<script src="news-data.js"></script><script src="../js/site.js"></script>
+<script>
+Site.mount('新闻公告',[{"t":"新闻公告","h":"news/index.html"},{"t":"公告详情"}],'../');
+(function(){var id=new URLSearchParams(location.search).get('id')||'n1';var d=(window.NEWS||[]).filter(function(x){return x.id===id})[0]||window.NEWS[0];
+document.getElementById('detail').innerHTML='<h1>'+d.t+'</h1><div class="subline">'+d.c+'　|　'+d.d+'　|　发布部门：'+d.dep+'　|　浏览次数 128</div><p class="lead">'+d.b+'</p>'+(d.att?'<p style="font-size:13px;color:#b08d3f">附件：相关表格（本地演示，未提供下载）</p>':'')+'<p style="font-size:12px;color:#98a2b2;margin-top:26px">（本公告为虚构演示内容。）</p><p><a class="btn ghost" href="index.html">返回公告列表</a></p>';
+})();
+</script></body></html>

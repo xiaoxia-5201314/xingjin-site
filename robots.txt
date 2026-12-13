@@ -1,0 +1,10 @@
+# 星槿中学演示站点 robots
+User-agent: *
+Disallow: /check
+Disallow: /api/check
+Disallow: /config/
+Disallow: /server/
+Disallow: /test/
+# 谜题入口页仅供参与者通过暗号自行找到，不主动收录
+Disallow: /puzzle/
+Disallow: /end.html

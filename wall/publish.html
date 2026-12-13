@@ -1,0 +1,15 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><title>发布 · 星槿中学校园墙</title><link rel="stylesheet" href="wall.css"></head><body><script src="api.js"></script><script src="ui.js"></script>
+<div class="wrap">
+<div id="nav"></div><div class="page" id="page"></div><div id="tab"></div>
+<script>
+(function(){document.getElementById('nav').innerHTML=UI.navbar('发布');document.getElementById('tab').innerHTML=UI.tabbar('publish');
+var anon=false,tags=[];
+document.getElementById('page').innerHTML='<div class="form-card"><label>正文</label><textarea id="content" maxlength="500" placeholder="写点什么…（勿写真实姓名、班级、学号等个人信息）"></textarea><div class="tip" id="cnt">0 / 500</div><label>标签（最多 2 个）</label><div class="tag-row" id="tags">'+['日常','提问','失物','社团','图书馆','观测站'].map(function(t){return '<span class="tag" data-t="'+t+'">'+t+'</span>'}).join('')+'</div><div class="switch-row"><span>匿名发布（对他人隐藏身份）</span><span class="switch" id="sw"></span></div><p class="tip" id="swt">匿名帖仅显示「匿名的星槿同学」。</p><button class="btn" style="width:100%;margin-top:14px" data-action="submit">发布</button></div><div class="tip">发布前自动检查内容安全，不通过会给出修改建议。</div>';
+document.getElementById('content').addEventListener('input',function(){document.getElementById('cnt').textContent=this.value.length+' / 500'});
+document.getElementById('sw').addEventListener('click',function(){anon=!anon;this.classList.toggle('on',anon);document.getElementById('swt').textContent=anon?'匿名帖仅显示「匿名的星槿同学」。':'当前为实名（昵称）发布。'});
+document.addEventListener('click',function(e){var el=e.target.closest('[data-action],.tag');if(!el)return;
+ if(el.classList.contains('tag')){var t=el.dataset.t;var i=tags.indexOf(t);if(i>=0){tags.splice(i,1);el.classList.remove('on')}else if(tags.length<2){tags.push(t);el.classList.add('on')}else{API_TOAST('最多 2 个标签')}}
+ else if(el.dataset.action==='submit'){var c=document.getElementById('content').value.trim();if(!c){API_TOAST('写点什么再发布');return}var bad=Api.aiModerate(c);if(bad.length){API_TOAST('未通过：'+bad[0].tip);return}Api.publishPost({content:c,tags:tags,anonymous:anon}).then(function(){API_TOAST('已发布到广场');setTimeout(function(){location.href='index.html'},800);Api.haptic(15)})}});
+function API_TOAST(m){Api.toast(m)}
+})();
+</script></div></body></html>

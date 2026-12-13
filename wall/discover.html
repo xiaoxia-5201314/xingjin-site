@@ -1,0 +1,9 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><title>发现 · 星槿中学校园墙</title><link rel="stylesheet" href="wall.css"></head><body><script src="api.js"></script><script src="ui.js"></script>
+<div class="wrap">
+<div id="nav"></div><div class="page" id="page"></div><div id="tab"></div>
+<script>
+(function(){document.getElementById('nav').innerHTML=UI.navbar('发现');document.getElementById('tab').innerHTML=UI.tabbar('discover');
+Api.getFeed({sort:'new'}).then(function(list){document.getElementById('page').innerHTML='<div class="tip" style="padding:10px 14px">最新帖子 · 共 '+list.length+' 条</div>'+list.slice(0,10).map(UI.card).join('')});
+document.addEventListener('click',function(e){var el=e.target.closest('[data-action="open"]');if(el)location.href='detail.html?id='+encodeURIComponent(el.dataset.id)})
+})();
+</script></div></body></html>

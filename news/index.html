@@ -1,0 +1,15 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>新闻公告 · 星槿中学</title><link rel="stylesheet" href="../css/site.css"></head><body>
+<div id="siteHeader"></div><div id="siteCrumb"></div><main>
+<div class="wrap sec"><div class="layout">
+<aside class="sidenav"><h3>新闻公告</h3><a href="index.html" class="on">全部公告</a><a href="index.html?c=校务">校务通知</a><a href="index.html?c=通知">通知公告</a><a href="index.html?c=社团">社团动态</a><a href="index.html?c=后勤">后勤服务</a><a href="index.html?c=招生">招生信息</a><a href="index.html?c=图书馆">图书馆</a></aside>
+<div class="content-box"><h1>新闻公告</h1><div class="subline">学校要闻、通知公告与公示信息 · 共 <span id="cnt">14</span> 条</div>
+<div class="news-list" id="list"></div></div>
+</div></div></main><div id="siteFooter"></div>
+<script src="news-data.js"></script><script src="../js/site.js"></script>
+<script>
+Site.mount('新闻公告',[{"t":"新闻公告"}],'../');
+(function(){var c=new URLSearchParams(location.search).get('c')||'';var arr=window.NEWS.filter(function(n){return !c||n.c===c});
+document.getElementById('cnt').textContent=arr.length;
+document.getElementById('list').innerHTML=arr.map(function(n){return '<div class="news-row">'+(n.top?'<span class="pin">置顶</span>':'')+'<span class="cat">'+n.c+'</span><span class="tt"><a href="detail.html?id='+n.id+'">'+n.t+'</a></span>'+(n.att?'<span class="att">附件</span>':'')+'<span class="dep">'+n.dep+'</span><span class="date">'+n.d+'</span></div>'}).join('')||'<div style="padding:30px;text-align:center;color:#98a2b2">该分类暂无公告</div>';
+})();
+</script></body></html>
