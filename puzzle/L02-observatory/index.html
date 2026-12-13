@@ -71,17 +71,18 @@ table.ledger tr.mark td{background:#fff8e8;font-weight:700}
 <div id="siteFooter"></div><script src="../../js/site.js"></script>
 <script>
 Site.mount('',[{t:'内部系统'},{t:'夜班日志 · 1974-11-07'}],'../../');
+var SITE_BASE='../../';function nextHref(p){var s=String(p||'');if(/^https?:\/\//i.test(s))return s;return SITE_BASE+s.replace(/^\.?\//,'');}
 var EVIDENCE={'L02':[{"src":"../../assets/img/observatory.jpg","cap":"屋顶观测站 · 望远镜与夜班记录"}]};
 document.getElementById('sub').addEventListener('click',async function(){
  var out=document.getElementById('out');out.className='';out.textContent='校验中…';
  try{
-  var r=await fetch('/check',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({layerId:'L02',answer:document.getElementById('a').value})});
+  var r=await fetch(window.ARG_CHECK_ENDPOINT||'/check',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({layerId:'L02',answer:document.getElementById('a').value})});
   var j=await r.json();
   if(r.ok&&j.status==='UNLOCKED'){
    out.className='ok';
    var safe=function(s){var d=document.createElement('div');d.textContent=s==null?'':s;return d.innerHTML};
-   var pics=(EVIDENCE['L02']||[]).map(function(p){return '<div class="ev"><img src="'+p.src+'" alt="'+p.cap+'" onerror="this.parentNode.textContent=\'证据图（生成素材待接入）\'"><div class="cp">'+p.cap+'</div></div>'}).join('');
-   out.innerHTML='<h2>'+safe(j.content.title)+'</h2><p>'+safe(j.content.body)+'</p>'+pics+'<p><strong>'+safe(j.next.teaser)+'</strong></p><p><a class="btn" href="'+safe(j.next.path)+'">前往下一处 →</a></p><p class="note">'+safe(j.content.shareLine)+'</p><p class="note">通关凭证：'+safe(j.shareToken)+'</p>';
+   var pics=(EVIDENCE['L02']||[]).map(function(p){return '<div class="ev"><img src="'+p.src+'" alt="'+p.cap+'" onerror="this.parentNode.textContent=\'证据图（影像资料暂缺）\'"><div class="cp">'+p.cap+'</div></div>'}).join('');
+   out.innerHTML='<h2>'+safe(j.content.title)+'</h2><p>'+safe(j.content.body)+'</p>'+pics+'<p><strong>'+safe(j.next.teaser)+'</strong></p><p><a class="btn" href="'+safe(nextHref(j.next.path))+'">前往下一处 →</a></p><p class="note">'+safe(j.content.shareLine)+'</p><p class="note">通关凭证：'+safe(j.shareToken)+'</p>';
   }else{out.textContent='校验未通过，请回到墙上按暗号再找一次。';}
  }catch(e){out.textContent='服务暂不可用，请稍后重试。';}
 });
