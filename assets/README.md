@@ -1,31 +1,41 @@
-# 配图目录（生成任务约定文件名）
+# 校务影像资料命名与使用范围
 
-本目录只放**生成图或自制占位素材**，禁止放入任何真实学校的校景照片。
+本目录保存学校对外发布所用的校园影像资料，以及归档件的可查阅影印件。全部资料为自制与重绘素材，不含任何真实学校的校景照片、师生影像或真实印章。
 
-## 约定的 17 个生成文件名（站点按此引用，缺图自动降级为占位不崩）
+## 一、校园影像（`assets/img/`）
 
-| 文件名 | 场景 | 用于页面 |
+| 文件名 | 内容 | 使用范围 |
 |---|---|---|
-| campus-gate-day.jpg | 校门·白天 | 首页 hero、学校简介、导览 |
-| campus-gate-dusk.jpg | 校门·黄昏 | 首页风光、图集 |
-| teaching-building.jpg | 教学楼 | 首页简介、图集 |
-| corridor.jpg | 走廊 | 首页风光、图集 |
-| playground.jpg | 操场 | 首页风光、校园生活、图集 |
-| cafeteria.jpg | 食堂 | 校园生活、图集 |
-| dormitory.jpg | 宿舍 | 校园生活、图集 |
-| library-hall.jpg | 图书馆大厅 | 首页风光、图书馆、图集 |
-| archive-room.jpg | 档案馆 | 图集 |
-| observatory.jpg | 观测站 | 图集、校园墙暗号帖配图 |
-| admin-office.jpg | 教务办公室 | 图集 |
-| notice-board.jpg | 公告栏 | 图集 |
-| school-badge.jpg | 校徽 | 全站 masthead |
-| campus-map.jpg | 校园地图 | 校园地图页 |
-| night-view.jpg | 夜景 | 图集 |
-| odd-detail-archive.jpg | 档案室"说不通"的细节 | 档案馆谜面、校园墙暗号帖、图集 |
-| odd-detail-notice.jpg | 公告栏"说不通"的细节 | 工单谜面、校园墙暗号帖、图集 |
+| campus-gate-day.jpg | 校门·白天 | 校园门户首页、学校概况、校园导览 |
+| campus-gate-dusk.jpg | 校门·黄昏 | 校园门户首页、校园图集 |
+| teaching-building.jpg | 教学楼 | 校园门户首页、校园图集 |
+| corridor.jpg | 走廊 | 校园门户首页、校园图集 |
+| playground.jpg | 操场 | 校园生活、校园图集 |
+| cafeteria.jpg | 食堂 | 校园生活、校园图集 |
+| dormitory.jpg | 宿舍楼 | 校园生活、校园图集 |
+| library-hall.jpg | 图书馆大厅 | 校园生活、校园图集 |
+| archive-room.jpg | 校史档案馆阅览室 | 校园图集 |
+| observatory.jpg | 屋顶观测站 | 校园图集、校园墙讨论配图 |
+| admin-office.jpg | 教务办公室 | 校园图集 |
+| notice-board.jpg | 教学楼公告栏 | 校园图集 |
+| school-badge.jpg | 校徽 | 全站页眉 |
+| campus-map.jpg | 校园平面图 | 校园地图页 |
+| night-view.jpg | 校园夜景 | 校园图集 |
+| odd-detail-archive.jpg | 档案室长椅上的旧照片 | 校史档案馆栏目、校园墙讨论配图、校园图集 |
+| odd-detail-notice.jpg | 公告栏一角 | 教务公告栏栏目、校园墙讨论配图、校园图集 |
 
-> 上述图片由并行任务生成。未接入前，站点以 `data-fallback` 占位显示；图片到位后按文件名替换即可，无需改 HTML。
+## 二、归档件影印（`assets/evidence/`）
 
-## 自制证据图（已落盘，非生成任务产物）
+| 文件名 | 内容 |
+|---|---|
+| `form-a.svg` | 校史档案馆卷宗借出登记表（影印） |
+| `log-b.svg` | 屋顶观测站夜班日志（影印） |
+| `form-c.svg` | 教务工单详情（影印） |
 
-`assets/evidence/ledger-017.svg`、`nightlog-1974.svg`、`ticket-404.svg` 为虚构自制表格/日志/工单图，不含任何答案明文。
+影印件按归档序号登记，与业务编号、卷宗号无关。原件保存在档案馆与教务处，本目录只存可查阅的影印版本。
+
+## 三、使用范围
+
+- 仅用于本站各栏目与归档页面的展示。
+- 不得用于任何真实学校、机构或个人的说明材料。
+- 新增影像须先完成归档登记，再按本目录命名规则入库。
