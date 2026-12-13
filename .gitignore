@@ -3,8 +3,6 @@
 README-上线说明.md
 # 本地验收截图
 docs/shots/
-# 开发期探针页（引用站点根绝对路径，在 Pages 子路径下无效）
-_imagetest.html
 # 系统与编辑器
 .DS_Store
 Thumbs.db

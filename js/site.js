@@ -28,7 +28,7 @@ function footer(base){
  +'<div><h4>教育教学</h4><a href="'+base+'news/index.html">新闻公告</a><a href="'+base+'life/index.html">校园生活</a><a href="'+base+'life/clubs.html">学生社团</a><a href="'+base+'gallery.html">校园风光</a><a href="'+base+'map.html">校园地图</a></div>'
  +'<div><h4>学生服务</h4><a href="'+base+'admissions/index.html">招生信息</a><a href="'+base+'admissions/calendar.html">校历</a><a href="'+base+'life/library.html">图书馆</a><a href="'+base+'life/dining.html">食堂与宿舍</a><a href="'+base+'wall/index.html">校园墙</a></div>'
  +'</div><div class="fcta"><span>友情链接：</span><a href="'+base+'about/index.html">市教育局</a><a href="'+base+'about/index.html">市教师发展中心</a><a href="'+base+'life/clubs.html">青少年活动中心</a><a href="'+base+'notice.html">虚构声明</a></div>'
- +'<div class="fbottom">版权所有 © 1998—2026 星槿中学　|　星槿中学校园门户<br>备案号：苏ICP备00000000号　|　<a href="'+base+'notice.html">本作品为虚构</a>　|　<a href="'+base+'selftest.html">站点自检</a></div></footer>';
+ +'<div class="fbottom">版权所有 © 1998—2026 星槿中学　|　星槿中学校园门户<br>备案号：苏ICP备00000000号　|　<a href="'+base+'notice.html">本作品为虚构</a></div></footer>';
 }
 function imgFallback(){
  document.querySelectorAll('img[data-fallback]').forEach(function(im){
