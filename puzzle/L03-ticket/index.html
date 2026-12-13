@@ -71,17 +71,18 @@ table.ledger tr.mark td{background:#fff8e8;font-weight:700}
 <div id="siteFooter"></div><script src="../../js/site.js"></script>
 <script>
 Site.mount('',[{t:'内部系统'},{t:'工单详情 · 404'}],'../../');
+var SITE_BASE='../../';function nextHref(p){var s=String(p||'');if(/^https?:\/\//i.test(s))return s;return SITE_BASE+s.replace(/^\.?\//,'');}
 var EVIDENCE={'L03':[{"src":"../../assets/img/admin-office.jpg","cap":"教务办公室 · 工单流转处"},{"src":"../../assets/img/odd-detail-notice.jpg","cap":"公告栏一角 · 被撕去的纸张与空相框"}]};
 document.getElementById('sub').addEventListener('click',async function(){
  var out=document.getElementById('out');out.className='';out.textContent='校验中…';
  try{
-  var r=await fetch('/check',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({layerId:'L03',answer:document.getElementById('a').value})});
+  var r=await fetch(window.ARG_CHECK_ENDPOINT||'/check',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({layerId:'L03',answer:document.getElementById('a').value})});
   var j=await r.json();
   if(r.ok&&j.status==='UNLOCKED'){
    out.className='ok';
    var safe=function(s){var d=document.createElement('div');d.textContent=s==null?'':s;return d.innerHTML};
    var pics=(EVIDENCE['L03']||[]).map(function(p){return '<div class="ev"><img src="'+p.src+'" alt="'+p.cap+'" onerror="this.parentNode.textContent=\'证据图（影像资料暂缺）\'"><div class="cp">'+p.cap+'</div></div>'}).join('');
-   out.innerHTML='<h2>'+safe(j.content.title)+'</h2><p>'+safe(j.content.body)+'</p>'+pics+'<p><strong>'+safe(j.next.teaser)+'</strong></p><p><a class="btn" href="'+safe(j.next.path)+'">前往下一处 →</a></p><p class="note">'+safe(j.content.shareLine)+'</p><p class="note">通关凭证：'+safe(j.shareToken)+'</p>';
+   out.innerHTML='<h2>'+safe(j.content.title)+'</h2><p>'+safe(j.content.body)+'</p>'+pics+'<p><strong>'+safe(j.next.teaser)+'</strong></p><p><a class="btn" href="'+safe(nextHref(j.next.path))+'">前往下一处 →</a></p><p class="note">'+safe(j.content.shareLine)+'</p><p class="note">通关凭证：'+safe(j.shareToken)+'</p>';
   }else{out.textContent='校验未通过，请回到墙上按暗号再找一次。';}
  }catch(e){out.textContent='服务暂不可用，请稍后重试。';}
 });
